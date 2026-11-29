@@ -8,8 +8,7 @@ message: >-
   metadata from this file.
 type: software
 authors:
-  - given-names: Carlos
-    name-particle: A.
+  - given-names: Carlos A.
     family-names: Rueda
     email: carueda@mbari.org
     affiliation: MBARI
@@ -19,8 +18,7 @@ authors:
     email: dcline@mbari.org
     affiliation: MBARI
     orcid: 'https://orcid.org/0000-0002-2599-6567'
-  - given-names: John
-    name-particle: P.
+  - given-names: John P.
     family-names: Ryan
     email: ryjo@mbari.org
     affiliation: MBARI
