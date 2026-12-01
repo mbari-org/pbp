@@ -27,8 +27,14 @@ The data must be stored in a public cloud storage bucket; private buckets are no
 
 - For Google Storage, use the gs: prefix, e.g. `gs://noaa-passive-bioacoustic/nrs/audio/11/nrs_11_2019-2021/audio`.
 - For AWS S3, use the s3: prefix, e.g. `s3://pacific-sound-256khz`. 
-- For local files, the URI is the path to the directory where the audio files are stored with the file: prefix, e.g. `file:///Volumes/PAM_Archive/FK01`, or  `file:\\Users\dcline\PAM_Archive\FK01`
-!!! tip end "Note the triple slash after the prefix for a local archive file:///Volumes. This is required for the URI to be parsed correctly."
+- For local files, the URI is the path to the directory where the audio files are stored with the `file:` prefix:
+    - **Mac**: `file:///Volumes/PAM_Archive/FK01`
+    - **Linux**: `file:///mnt/PAM_Archive/FK01`
+    - **Windows**: `file://H:\PAM_Archive\FK01`
+
+!!! note "Triple slash required for local archives on Mac and Linux"
+    Note the triple slash after the `file:` prefix for Mac and Linux paths (e.g. `file:///Volumes`).
+    This is required for the URI to be parsed correctly. Windows paths use two slashes followed by the drive letter (e.g. `file://H:\`).
 
 
 ## Examples
@@ -87,12 +93,33 @@ pbp-meta-gen --recorder=NRS \
              --prefix=NRS11_
 ```
 
-If your data is stored locally on Windows, e.g. in your `\Users\dcline\Downloads` directory, the command might look something like:
+If your data is stored locally, the `--uri` flag uses the platform-appropriate format.
 
+**Mac**
 ```shell
 pbp-meta-gen --recorder NRS --json-base-dir=json/nrs \
              --output-dir=output \
-             --uri= file:\\Users\dcline\Downloads\ \
+             --uri=file:///Volumes/PAM_Archive/NRS \
+             --start=20191023 \
+             --end=20191024 \
+             --prefix=NRS11_
+```
+
+**Linux**
+```shell
+pbp-meta-gen --recorder NRS --json-base-dir=json/nrs \
+             --output-dir=output \
+             --uri=file:///mnt/PAM_Archive/NRS \
+             --start=20191023 \
+             --end=20191024 \
+             --prefix=NRS11_
+```
+
+**Windows**
+```shell
+pbp-meta-gen --recorder NRS --json-base-dir=json/nrs \
+             --output-dir=output \
+             --uri=file://H:\PAM_Archive\NRS \
              --start=20191023 \
              --end=20191024 \
              --prefix=NRS11_
@@ -147,7 +174,7 @@ output/
 pbp-meta-gen --recorder=SOUNDTRAP \
             --json-base-dir=json/FK01 \
             --output-dir=logs/json/FK01 \
-            --uri=file://Volumes/PAM_Archive/FK01 \
+            --uri=file:///Volumes/PAM_Archive/FK01 \
             --start=20230315 \
             --end=20230316 \
             --prefix=ONMS_FK01_7412
