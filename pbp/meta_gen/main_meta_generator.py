@@ -91,12 +91,6 @@ def run_main_meta_generator(opts: Namespace):
 
 def main():
     opts = parse_arguments()
-    if opts.xml_dir is not None:
-        print(
-            "WARNING: --xml-dir is deprecated and ignored "
-            "(metadata is taken from the audio file headers).",
-            flush=True,
-        )
     run_main_meta_generator(opts)
 
 
