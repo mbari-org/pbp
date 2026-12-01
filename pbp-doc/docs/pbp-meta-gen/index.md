@@ -93,37 +93,37 @@ pbp-meta-gen --recorder=NRS \
              --prefix=NRS11_
 ```
 
-If your data is stored locally, the `--uri` flag uses the platform-appropriate format:
+If your data is stored locally, the `--uri` flag uses the platform-appropriate format.
 
-=== "Mac"
-    ```shell
-    pbp-meta-gen --recorder NRS --json-base-dir=json/nrs \
-                 --output-dir=output \
-                 --uri=file:///Volumes/PAM_Archive/NRS \
-                 --start=20191023 \
-                 --end=20191024 \
-                 --prefix=NRS11_
-    ```
+**Mac**
+```shell
+pbp-meta-gen --recorder NRS --json-base-dir=json/nrs \
+             --output-dir=output \
+             --uri=file:///Volumes/PAM_Archive/NRS \
+             --start=20191023 \
+             --end=20191024 \
+             --prefix=NRS11_
+```
 
-=== "Linux"
-    ```shell
-    pbp-meta-gen --recorder NRS --json-base-dir=json/nrs \
-                 --output-dir=output \
-                 --uri=file:///mnt/PAM_Archive/NRS \
-                 --start=20191023 \
-                 --end=20191024 \
-                 --prefix=NRS11_
-    ```
+**Linux**
+```shell
+pbp-meta-gen --recorder NRS --json-base-dir=json/nrs \
+             --output-dir=output \
+             --uri=file:///mnt/PAM_Archive/NRS \
+             --start=20191023 \
+             --end=20191024 \
+             --prefix=NRS11_
+```
 
-=== "Windows"
-    ```shell
-    pbp-meta-gen --recorder NRS --json-base-dir=json/nrs \
-                 --output-dir=output \
-                 --uri=file://H:\PAM_Archive\NRS \
-                 --start=20191023 \
-                 --end=20191024 \
-                 --prefix=NRS11_
-    ```
+**Windows**
+```shell
+pbp-meta-gen --recorder NRS --json-base-dir=json/nrs \
+             --output-dir=output \
+             --uri=file://H:\PAM_Archive\NRS \
+             --start=20191023 \
+             --end=20191024 \
+             --prefix=NRS11_
+```
 
 Following this command, you should see two JSON files in the `json/nrs` directory; one for each day of the date range.
 
